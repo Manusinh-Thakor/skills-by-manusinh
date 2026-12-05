@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--bg:#121212;--panel:#1a1a1a;--line:#2a2a2a;--text:#ededed;--muted:#8f8f8f;--green:#3ecf8e}
+*{box-sizing:border-box;margin:0}
+body{background:transparent;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;color:var(--text)}
+.win{width:760px;height:560px;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:none}
+.bar{height:40px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);background:#171717}
+.dot{width:11px;height:11px;border-radius:50%;background:#3a3a3a}
+.bar .t{margin-left:12px;color:var(--muted);font-size:13px}
+.bar .t b{color:var(--green);font-weight:600}
+.main{flex:1;display:flex;min-height:0}
+.side{width:190px;border-right:1px solid var(--line);padding:14px 10px;background:#161616}
+.side h4{font-size:11px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin:4px 8px 10px;font-weight:600}
+.tb{display:flex;justify-content:space-between;padding:7px 8px;border-radius:6px;color:#cfcfcf;font-size:13px}
+.tb span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+.tb.on{background:#232323;color:#fff}
+.tb.on span:first-child{color:var(--green)}
+.grid{flex:1;overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+th{text-align:left;color:var(--muted);font-weight:500;padding:9px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);background:#171717;white-space:nowrap}
+th small{display:block;color:#5f5f5f;font-size:10.5px}
+td{padding:8px 12px;border-bottom:1px solid #222;border-right:1px solid #222;color:#d6d6d6;white-space:nowrap}
+td.n{text-align:right}
+.pill{padding:1px 7px;border-radius:999px;font-size:11px;background:#1f3a2c;color:var(--green)}
+.pill.r{background:#3a1f1f;color:#f08a8a}
+</style></head><body>
+<div class="win">
+  <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t"><b>Supabase</b> &nbsp;·&nbsp; Table editor</span></div>
+  <div class="main">
+    <div class="side">
+      <h4>Tables</h4>
+      <div class="tb"><span>auth.users</span><span>12,480</span></div>
+      <div class="tb"><span>profiles</span><span>12,402</span></div>
+      <div class="tb"><span>subscriptions</span><span>2,315</span></div>
+      <div class="tb on"><span>invoices</span><span>18,977</span></div>
+      <div class="tb"><span>notes</span><span>412k</span></div>
+      <div class="tb"><span>events</span><span>1.2M</span></div>
+      <div class="tb"><span>teams</span><span>640</span></div>
+      <div class="tb"><span>coupons</span><span>12</span></div>
+    </div>
+    <div class="grid"><table>
+      <tr><th>id<small>int8</small></th><th>user_id<small>uuid</small></th><th>amount_cents<small>int4</small></th><th>status<small>text</small></th><th>created_at<small>timestamptz</small></th></tr>
+      <tr><td class="n">18977</td><td>3f2a…c91e</td><td class="n">1200</td><td><span class="pill">paid</span></td><td>2026-12-05 09:41</td></tr>
+      <tr><td class="n">18976</td><td>a81d…07b2</td><td class="n">4900</td><td><span class="pill">paid</span></td><td>2026-12-05 09:38</td></tr>
+      <tr><td class="n">18975</td><td>c55e…19fa</td><td class="n">1200</td><td><span class="pill">paid</span></td><td>2026-12-05 09:12</td></tr>
+      <tr><td class="n">18974</td><td>07bc…e3d4</td><td class="n">9900</td><td><span class="pill r">refunded</span></td><td>2026-12-05 08:57</td></tr>
+      <tr><td class="n">18973</td><td>e19a…44c0</td><td class="n">1200</td><td><span class="pill">paid</span></td><td>2026-12-05 08:40</td></tr>
+      <tr><td class="n">18972</td><td>5d0f…a2b8</td><td class="n">4900</td><td><span class="pill">paid</span></td><td>2026-12-05 08:21</td></tr>
+      <tr><td class="n">18971</td><td>b7e2…6c13</td><td class="n">1200</td><td><span class="pill">paid</span></td><td>2026-12-05 07:59</td></tr>
+      <tr><td class="n">18970</td><td>9a44…d07e</td><td class="n">1200</td><td><span class="pill">paid</span></td><td>2026-12-05 07:46</td></tr>
+      <tr><td class="n">18969</td><td>12cd…8f51</td><td class="n">4900</td><td><span class="pill">paid</span></td><td>2026-12-05 07:30</td></tr>
+      <tr><td class="n">18968</td><td>f0b9…3e27</td><td class="n">1200</td><td><span class="pill">paid</span></td><td>2026-12-05 07:02</td></tr>
+      <tr><td class="n">18967</td><td>6e31…b9a4</td><td class="n">9900</td><td><span class="pill">paid</span></td><td>2026-12-05 06:48</td></tr>
+      <tr><td class="n">18966</td><td>d8a7…1c60</td><td class="n">1200</td><td><span class="pill">paid</span></td><td>2026-12-05 06:15</td></tr>
+    </table></div>
+  </div>
+</div></body></html>

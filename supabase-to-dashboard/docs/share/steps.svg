@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 230" width="1200" height="230" font-family="-apple-system,BlinkMacSystemFont,Inter,Segoe UI,sans-serif">
+  <rect width="1200" height="230" rx="18" fill="#111116"/>
+  <g font-size="15" fill="#f2f2f5" text-anchor="middle">
+    <g transform="translate(110,0)">
+      <circle cx="0" cy="78" r="30" fill="#1b1c2a" stroke="#3ecf8e" stroke-width="2"/><text y="85" font-size="20" font-weight="700" fill="#3ecf8e">1</text>
+      <text y="140" font-weight="600">Check</text><text y="162" fill="#9a9caa" font-size="13">read-only connection</text></g>
+    <g transform="translate(306,0)">
+      <circle cx="0" cy="78" r="30" fill="#1b1c2a" stroke="#3ecf8e" stroke-width="2"/><text y="85" font-size="20" font-weight="700" fill="#3ecf8e">2</text>
+      <text y="140" font-weight="600">Look</text><text y="162" fill="#9a9caa" font-size="13">tables and totals,</text><text y="180" fill="#9a9caa" font-size="13">never your rows</text></g>
+    <g transform="translate(502,0)">
+      <circle cx="0" cy="78" r="30" fill="#1b1c2a" stroke="#a8acff" stroke-width="2"/><text y="85" font-size="20" font-weight="700" fill="#a8acff">3</text>
+      <text y="140" font-weight="600">Ask</text><text y="162" fill="#9a9caa" font-size="13">5 short questions</text></g>
+    <g transform="translate(698,0)">
+      <circle cx="0" cy="78" r="30" fill="#1b1c2a" stroke="#a8acff" stroke-width="2"/><text y="85" font-size="20" font-weight="700" fill="#a8acff">4</text>
+      <text y="140" font-weight="600">Plan</text><text y="162" fill="#9a9caa" font-size="13">2 or 3 options,</text><text y="180" fill="#9a9caa" font-size="13">you pick</text></g>
+    <g transform="translate(894,0)">
+      <circle cx="0" cy="78" r="30" fill="#1b1c2a" stroke="#a8acff" stroke-width="2"/><text y="85" font-size="20" font-weight="700" fill="#a8acff">5</text>
+      <text y="140" font-weight="600">Build</text><text y="162" fill="#9a9caa" font-size="13">SQL shown first,</text><text y="180" fill="#9a9caa" font-size="13">runs on your yes</text></g>
+    <g transform="translate(1090,0)">
+      <circle cx="0" cy="78" r="30" fill="#1b1c2a" stroke="#3ecf8e" stroke-width="2"/><text y="85" font-size="20" font-weight="700" fill="#3ecf8e">6</text>
+      <text y="140" font-weight="600">Verify</text><text y="162" fill="#9a9caa" font-size="13">tests, build,</text><text y="180" fill="#9a9caa" font-size="13">light and dark</text></g>
+  </g>
+  <g stroke="#34365a" stroke-width="2">
+    <line x1="150" y1="78" x2="266" y2="78"/><line x1="346" y1="78" x2="462" y2="78"/><line x1="542" y1="78" x2="658" y2="78"/><line x1="738" y1="78" x2="854" y2="78"/><line x1="934" y1="78" x2="1050" y2="78"/>
+  </g>
+</svg>

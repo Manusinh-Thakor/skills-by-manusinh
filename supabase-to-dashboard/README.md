@@ -1,70 +1,86 @@
-# Supabase to Dashboard Skill
+# Supabase to Dashboard
 
-A Claude skill that looks at your Supabase project, asks you a few questions, and builds a working,
-read-only admin dashboard for it.
+**Your Supabase tables, as an admin dashboard.** A free Claude skill for tracking your SaaS app:
+sign-ups, active users, revenue, refunds, storage. It looks at the shape of your database, asks you a
+few questions, and builds a working React app you own.
 
-Status: in testing. Screenshots and a full walk-through come after the end-to-end test.
-
-![Overview, light](docs/preview/phase-2/overview-desktop-light.png)
-
-## What you get
-
-- A React + Vite admin dashboard in its own folder, built for your tables.
-- Sign-in with Supabase. Only emails on your admin list see anything.
-- Number cards with the change against the previous period, line and bar charts, breakdowns,
-  an optional masked user list, and a Health page with Supabase's security checks.
-- Light and dark, phone to desktop.
-- One SQL migration you read and approve before it runs, and one script that removes it all.
+![From Supabase tables to an admin dashboard](docs/share/share-x.png)
 
 ## How it works
 
-1. **Checks the connection** to the official Supabase MCP, in read-only mode.
-2. **Looks at the shape of your database**: tables, links, sizes, counts. It never reads your
-   users' rows.
-3. **Asks you a few questions**: who uses it, what matters, theme.
-4. **Offers 2 or 3 plans**, each metric tied to its table and SQL. You pick.
-5. **Builds it**: shows you the SQL, waits for your yes, then writes the app.
-6. **Checks it**: tests, build, light and dark, small and large screens, empty and huge data.
+![Check, look, ask, plan, build, verify](docs/share/steps.svg)
+
+1. **Check.** Confirms the official Supabase MCP is connected, in read-only mode.
+2. **Look.** Reads table names, columns, links, sizes and counts. Never the rows themselves.
+3. **Ask.** Five short questions: who uses it, what matters most, user list or totals only, where
+   the app goes, which colours. Plus anything the data could not settle, like "is this amount in cents?"
+4. **Plan.** Two or three plans. Each number names its table, column and the SQL behind it. You pick.
+5. **Build.** Shows you the full SQL change and waits for your yes. Then writes the app.
+6. **Verify.** Type checks, tests, a production build, light and dark, phone and desktop.
+
+It starts only when you ask. Installing it does nothing on its own.
+
+## What you get
+
+- A React + Vite dashboard in its own folder, with pages built for your tables.
+- Sign-in with Supabase. Only emails on your admin list see any data.
+- Number cards compared with the previous period, line and bar charts, breakdowns, an optional
+  masked user list, and a Health page with Supabase's security checks.
+- Light and dark themes, phone to desktop.
+- One SQL file you read before it runs, and one file that removes it all.
+
+| Light | Dark | Phone |
+|---|---|---|
+| ![Light](docs/share/dashboard-light.png) | ![Dark](docs/share/dashboard-dark.png) | ![Phone](docs/share/dashboard-phone-dark.png) |
 
 ## Install
 
-You need Claude Code and the [Supabase MCP](https://supabase.com/docs/guides/ai-tools/mcp),
-added in read-only mode for your project:
+You need [Claude Code](https://claude.com/claude-code) and the
+[Supabase MCP](https://supabase.com/docs/guides/ai-tools/mcp) in read-only mode for your project:
 
 ```bash
 claude mcp add --transport http supabase "https://mcp.supabase.com/mcp?project_ref=<your-project-ref>&read_only=true"
 ```
 
-Then add the skill, either as a plugin:
+Then add the skill in Claude Code:
 
 ```
 /plugin marketplace add Manusinh-Thakor/skills-by-manusinh
 /plugin install supabase-to-dashboard@skills-by-manusinh
 ```
 
-or by copying the `skills/supabase-to-dashboard` folder into `~/.claude/skills/`.
+Or copy `skills/supabase-to-dashboard` into `~/.claude/skills/`.
 
-Then ask Claude: "Make an admin dashboard for my Supabase project."
+Then say: **"Make an admin dashboard for my Supabase project."**
 
-## Safety, in short
+## Safety
 
-- Read-only while it looks around. Totals only, no private rows.
-- Your service key is never used. The app holds only the public key, and refuses a secret one.
+- Read-only while it looks around. Totals only, never your users' rows.
+- Your service key is never used. The app holds only the public key and refuses a secret one.
 - Data comes only through `dash_*` Postgres functions that check your admin list first.
+  Visitors who are not signed in cannot call them.
 - Every database change is shown to you first. Nothing runs without your yes.
-- Text inside your database is treated as data, never as instructions.
+- Text stored in your database is treated as data. If a table comment tries to give the AI
+  instructions, the skill ignores it and tells you.
 
-Full rules: [skills/supabase-to-dashboard/references/safety.md](skills/supabase-to-dashboard/references/safety.md)
+Full rules: [references/safety.md](skills/supabase-to-dashboard/references/safety.md)
+
+## Tested on
+
+A demo shop project with 2,000 users, 3,700 orders in two currencies, refunds stored in cents,
+1 million page events, a table with Row Level Security off, and a planted prompt-injection comment.
+The skill kept the currencies apart, converted cents, flagged the open table and refused the
+injected instruction.
 
 ## What is inside
 
 | Path | What |
 |---|---|
 | `skills/supabase-to-dashboard/SKILL.md` | The steps Claude follows |
-| `skills/supabase-to-dashboard/references/` | Checklists, metric catalogue, SQL patterns, safety rules, design tokens |
+| `skills/supabase-to-dashboard/references/` | Checklists, metric ideas, SQL patterns, safety rules, design tokens |
 | `skills/supabase-to-dashboard/templates/dashboard/` | The React + Vite starter |
-| `tests/` | SQL tests (Postgres in WebAssembly, no Docker) and the screenshot script |
+| `tests/` | SQL tests (Postgres in WebAssembly, no Docker) and screenshot scripts |
 
 ## Not in version 1
 
-Deploying, write actions (editing users, refunds), and databases other than Supabase.
+Deploying, write actions (editing users, issuing refunds), and databases other than Supabase.

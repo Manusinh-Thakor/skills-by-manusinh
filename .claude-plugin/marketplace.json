@@ -7,7 +7,7 @@
       "name": "supabase-to-dashboard",
       "source": "./supabase-to-dashboard",
       "description": "Turn any Supabase project into a working, read-only admin dashboard.",
-      "version": "1.0.1"
+      "version": "1.1.0"
     }
   ]
 }
