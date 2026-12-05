@@ -73,21 +73,25 @@ App side:
 ## Skill layout
 
 ```
-supabase-dashboard-skill/
-  SKILL.md                  the 6 steps and the hard rules (short, under 500 lines)
-  references/
-    connection.md           MCP setup, read-only mode, what to do when it fails
-    analysis-checklist.md   the catalogue queries to run and how to read them
-    app-types.md            how to spot each app type from the schema
-    metric-catalogue.md     metrics per app type, each with its SQL pattern
-    sql-patterns.md         allow-list, is_admin(), metric function, uninstall, how to test them
-    safety.md               the full safety rules, with reasons
-    design-tokens.md        colours, spacing, type, light and dark, how to change the accent
-  templates/
-    dashboard/              React + Vite starter: theme, shell, sign-in gate, base components
-  tests/                    our own tests for the skill (not shipped to users' apps)
-  .claude-plugin/           plugin manifest so it installs from GitHub
-  README.md  LICENSE
+skills-by-manusinh/                 the GitHub repo
+  README.md                         list of skills
+  supabase-to-dashboard/            this skill, packaged as a Claude Code plugin
+    README.md                       what it does, steps with screenshots
+    .claude-plugin/plugin.json      plugin manifest
+    skills/supabase-to-dashboard/   the skill itself (this folder is what gets copied)
+      SKILL.md                      the 6 steps and the hard rules
+      references/
+        connection.md               MCP setup, read-only mode, what to do when it fails
+        analysis-checklist.md       the catalogue queries to run and how to read them
+        app-types.md                how to spot each app type from the schema
+        metric-catalogue.md         metrics per app type
+        sql-patterns.md             why the SQL is built the way it is, how to apply and check it
+        safety.md                   the full safety rules, with reasons
+        design-tokens.md            colours, type, layout, how to change the accent
+        sql/                        install-core.sql, metric-patterns.sql, uninstall.sql
+      templates/dashboard/          React + Vite starter
+    tests/                          our own tests (SQL in PGlite, template, evals)
+    docs/                           plan and screenshots
 ```
 
 Installs two ways: as a Claude Code plugin from the GitHub repo, or by copying the folder into
