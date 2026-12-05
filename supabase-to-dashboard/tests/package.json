@@ -12,6 +12,7 @@
   "type": "module",
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.1",
+    "puppeteer-core": "^26.0.0",
     "vitest": "^5.1.2"
   }
 }

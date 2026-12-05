@@ -1,0 +1,88 @@
+/* Design tokens. Change the accent in the two marked places; everything else follows.
+   Light: cool greys. Dark: warm greys. One accent. All text pairs meet WCAG AA. */
+
+:root {
+  color-scheme: light;
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #f1f2f5;
+  --border: #e4e6eb;
+  --border-strong: #d3d7de;
+  --text: #111827;
+  --text-2: #4b5563;
+  --muted: #626977;
+
+  /* Accent (light). */
+  --accent: #4353e6;
+  --accent-soft: #eef0fe;
+  --on-accent: #ffffff;
+
+  --good: #15803d;
+  --good-bg: #e9f7ef;
+  --warn: #a15c07;
+  --warn-bg: #fdf4e3;
+  --crit: #b42318;
+  --crit-bg: #fdeceb;
+
+  --chart-fill: color-mix(in srgb, var(--accent) 12%, transparent);
+  --grid: #eceef2;
+  --skeleton: #eceef2;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+  --font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #141413;
+  --surface: #1c1b19;
+  --surface-2: #24231f;
+  --border: #2d2c28;
+  --border-strong: #3c3a35;
+  --text: #f3f2ef;
+  --text-2: #cfccc5;
+  --muted: #9c988f;
+
+  /* Accent (dark). */
+  --accent: #8b96ff;
+  --accent-soft: rgb(139 150 255 / 0.14);
+  --on-accent: #0f1020;
+
+  --good: #6fd39a;
+  --good-bg: rgb(111 211 154 / 0.12);
+  --warn: #f0b45a;
+  --warn-bg: rgb(240 180 90 / 0.12);
+  --crit: #f2857b;
+  --crit-bg: rgb(242 133 123 / 0.12);
+
+  --grid: #2a2925;
+  --skeleton: #2a2925;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #141413;
+    --surface: #1c1b19;
+    --surface-2: #24231f;
+    --border: #2d2c28;
+    --border-strong: #3c3a35;
+    --text: #f3f2ef;
+    --text-2: #cfccc5;
+    --muted: #9c988f;
+    --accent: #8b96ff;
+    --accent-soft: rgb(139 150 255 / 0.14);
+    --on-accent: #0f1020;
+    --good: #6fd39a;
+    --good-bg: rgb(111 211 154 / 0.12);
+    --warn: #f0b45a;
+    --warn-bg: rgb(240 180 90 / 0.12);
+    --crit: #f2857b;
+    --crit-bg: rgb(242 133 123 / 0.12);
+    --grid: #2a2925;
+    --skeleton: #2a2925;
+  }
+}
