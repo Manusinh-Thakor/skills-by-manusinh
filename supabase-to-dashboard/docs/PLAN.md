@@ -155,7 +155,7 @@ Docker is not installed on this Mac, so a local Supabase stack is not an option.
    rules.
 7. Before publishing: secret scan, and a search of the whole git history (not only the current
    files) for private names, project ids and keys:
-   `git log -p --all | grep -i -f docs/internal/blocklist.txt` must print nothing.
+   `git log -p --all | grep -i -f supabase-to-dashboard/docs/internal/blocklist.txt` (run from the repo root) must print nothing.
 
 ## Phases
 
