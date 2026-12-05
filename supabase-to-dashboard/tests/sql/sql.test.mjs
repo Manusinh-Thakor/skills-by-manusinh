@@ -185,3 +185,64 @@ describe('install and uninstall', () => {
     await db.exec(UNINSTALL);
   });
 });
+
+describe('shop example', () => {
+  const SHOP = read(join(sqlDir, 'example-shop.sql'));
+  let db;
+  beforeEach(async () => {
+    db = await fresh();
+    await db.exec(`
+      create table public.products (id int primary key, name text);
+      create table public.orders (id int primary key, user_id uuid, status text, total_cents bigint, currency text, created_at timestamptz);
+      create table public.order_items (order_id int, product_id int, quantity int);
+      insert into public.products values (1, 'Tote'), (2, 'Mug');
+      insert into public.orders values
+        (1, null, 'paid',     1999, 'USD', now() - interval '2 days'),
+        (2, null, 'shipped',  4001, 'USD', now() - interval '3 days'),
+        (3, null, 'refunded', 9999, 'USD', now() - interval '3 days'),
+        (4, null, 'paid',     5000, 'EUR', now() - interval '3 days'),
+        (5, null, 'paid',     1000, 'USD', now() - interval '40 days');
+      insert into public.order_items values (1, 1, 2), (2, 2, 1), (2, 1, 1), (3, 2, 9);
+    `);
+    await db.exec(SHOP);
+  });
+
+  it('revenue: cents to dollars, paid only, one currency, previous range', async () => {
+    const r = await as(db, 'authenticated', ADMIN, 'select * from public.dash_kpi_revenue($1, $2)', range);
+    expect(Number(r.rows[0].current_value)).toBe(60);
+    expect(Number(r.rows[0].previous_value)).toBe(10);
+  });
+
+  it('revenue series adds up to the KPI', async () => {
+    const r = await as(db, 'authenticated', ADMIN, `select * from public.dash_series_revenue($1, $2, 'day')`, range);
+    expect(r.rows.reduce((s, x) => s + Number(x.value), 0)).toBe(60);
+  });
+
+  it('average is null when there are no paid orders', async () => {
+    const empty = [new Date(Date.now() - 400 * 864e5).toISOString(), new Date(Date.now() - 300 * 864e5).toISOString()];
+    const r = await as(db, 'authenticated', ADMIN, 'select * from public.dash_kpi_avg_order($1, $2)', empty);
+    expect(r.rows[0].current_value).toBeNull();
+    const ok = await as(db, 'authenticated', ADMIN, 'select * from public.dash_kpi_avg_order($1, $2)', range);
+    expect(Number(ok.rows[0].current_value)).toBe(30);
+  });
+
+  it('running total compares the total at the end with the total at the start', async () => {
+    const r = await as(db, 'authenticated', ADMIN, 'select * from public.dash_kpi_total_users($1, $2)', range);
+    expect(Number(r.rows[0].current_value)).toBe(5);
+    expect(Number(r.rows[0].previous_value)).toBe(1);
+  });
+
+  it('breakdowns: status in range, top products from paid orders only', async () => {
+    const s = await as(db, 'authenticated', ADMIN, 'select * from public.dash_breakdown_order_status($1, $2)', range);
+    expect(s.rows.find((x) => x.label === 'paid').value).toBe('2');
+    const p = await as(db, 'authenticated', ADMIN, 'select * from public.dash_breakdown_top_products($1, $2)', range);
+    expect(p.rows.map((x) => [x.label, Number(x.value)])).toEqual([['Tote', 3], ['Mug', 1]]);
+  });
+
+  it('every example function refuses non-admins and anon', async () => {
+    await expect(as(db, 'authenticated', PLAIN, 'select * from public.dash_kpi_revenue($1, $2)', range)).rejects.toThrow(/Not allowed/);
+    const r = await db.query(`select bool_or(has_function_privilege('anon', p.oid, 'execute')) as any_anon
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname like 'dash\\_%'`);
+    expect(r.rows[0].any_anon).toBe(false);
+  });
+});

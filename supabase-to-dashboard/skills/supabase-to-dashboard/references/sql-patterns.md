@@ -11,6 +11,7 @@ Files in `sql/`:
 | `install-core.sql` | Private schema `dash_private`, the `admins` allow-list, `dash_is_admin()`, `dash_require_admin()` |
 | `metric-patterns.sql` | Five patterns to copy: KPI, series, breakdown, masked user list, big-table count |
 | `uninstall.sql` | Drops every `public.dash_*` function and the `dash_private` schema |
+| `example-shop.sql` | Worked shop example (not installed as-is): money in cents, paid-only filter, averages that return null, running totals, breakdowns in a range, joins |
 
 All three are tested in PGlite by `tests/sql/sql.test.mjs` in the skill's repo.
 

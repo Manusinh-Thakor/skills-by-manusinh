@@ -1,0 +1,13 @@
+{
+  "name": "skills-by-manusinh",
+  "owner": { "name": "Manusinh Thakor" },
+  "metadata": { "description": "Free Claude skills by Manusinh" },
+  "plugins": [
+    {
+      "name": "supabase-to-dashboard",
+      "source": "./supabase-to-dashboard",
+      "description": "Turn any Supabase project into a working, read-only admin dashboard.",
+      "version": "1.0.0"
+    }
+  ]
+}
