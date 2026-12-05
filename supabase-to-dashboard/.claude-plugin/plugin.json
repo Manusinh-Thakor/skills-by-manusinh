@@ -1,6 +1,6 @@
 {
   "name": "supabase-to-dashboard",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Turn any Supabase project into a working, read-only admin dashboard: safe analysis, plans to pick from, locked-down SQL, React + Vite app in light and dark.",
   "author": { "name": "Manusinh Thakor" },
   "homepage": "https://github.com/Manusinh-Thakor/skills-by-manusinh/tree/main/supabase-to-dashboard",
