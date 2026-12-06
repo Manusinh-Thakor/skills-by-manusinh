@@ -84,3 +84,7 @@ injected instruction.
 ## Not in version 1
 
 Deploying, write actions (editing users, issuing refunds), and databases other than Supabase.
+
+## License
+
+MIT. Free to use, copy and change. See [LICENSE](../LICENSE).
